@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../right_panel/qr_login_popup.dart';
 
 class QrLoginSection extends StatelessWidget {
   const QrLoginSection({super.key});
@@ -17,7 +18,13 @@ class QrLoginSection extends StatelessWidget {
         children: [
           InkWell(
             onTap: () {
-              _showScannerPopup(context);
+              showDialog(
+                context: context,
+                barrierDismissible: true,
+                builder: (BuildContext context) {
+                  return const QRLoginPopup(); // This is your class from ../right_panel/qr_login_popup.dart
+                },
+              );
             },
             child: CircleAvatar(
               radius: 28,
@@ -29,10 +36,9 @@ class QrLoginSection extends StatelessWidget {
               ),
             ),
           ),
-
           const SizedBox(width: 16),
 
-          ///  TEXT SECTION
+          //  TEXT SECTION
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,41 +83,13 @@ class QrLoginSection extends StatelessWidget {
   }
 
   //pop up
-  void _showScannerPopup(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text(
-                  "Scan QR Code",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 16),
-
-                /// Scanner Image
-                Image.asset("assets/images/qr_code.png", height: 200),
-
-                const SizedBox(height: 16),
-
-                ElevatedButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child: const Text("Close"),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
+  // void _showScannerPopup(BuildContext context) {
+  //   showDialog(
+  //     context: context,
+  //     barrierDismissible: false, // Recommended since your popup is for login
+  //     builder: (context) {
+  //       return const QRLoginPopup();
+  //     },
+  //   );
+  // }
 }
